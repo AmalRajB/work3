@@ -1,25 +1,22 @@
-import logo from './logo.svg';
 import './App.css';
+import { useState , useEffect } from 'react';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+  const [name,setname] = useState(' “Welcome, Guest!”')
+  const handleclick =()=>{
+    setname('Welcome, Alice!')
+  }
+  useEffect(()=>{
+    console.log('User changed to Alice')
+  },[name])
+  return(
+    <div class="container">
+      <h2>{name}</h2>
+      <button type='button' class="btn btn-primary" onClick={handleclick} >Login as Alice</button>
     </div>
-  );
+  )
+  
+
 }
 
 export default App;
